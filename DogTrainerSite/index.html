@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bob The Dog Trainer - Private dog training in Trumbull, CT and Fairfield County. Real results, real quick. 35+ years experience.">
+    <title>Bob The Dog Trainer | Private Dog Training in Trumbull, CT</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a3a5c;
+            --primary-dark: #0f2840;
+            --primary-light: #2a5a8c;
+            --secondary: #ffffff;
+            --accent: #4a7ba7;
+            --gray-light: #f5f7fa;
+            --gray: #6b7280;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: var(--primary);
+            background: var(--secondary);
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            text-align: center;
+        }
+
+        .btn:focus {
+            outline: 3px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--secondary);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .btn-white {
+            background: var(--secondary);
+            color: var(--primary);
+        }
+
+        .btn-white:hover {
+            background: var(--gray-light);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto 3rem;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--secondary);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            padding: 12px 0;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+        }
+
+        .logo-text {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--primary);
+            display: none;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 24px;
+        }
+
+        nav a {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--primary);
+            padding: 8px 4px;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        nav a:hover::after,
+        nav a:focus::after {
+            width: 100%;
+        }
+
+        nav a:focus {
+            outline: 2px solid var(--accent);
+            outline-offset: 4px;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 10px;
+            background: none;
+            border: none;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        .hamburger:focus {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        /* Hero Section */
+        #home {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--secondary);
+            padding: 140px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #home::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='20' cy='20' r='8' fill='rgba(255,255,255,0.03)'/%3E%3Ccircle cx='20' cy='35' r='5' fill='rgba(255,255,255,0.03)'/%3E%3Ccircle cx='35' cy='25' r='5' fill='rgba(255,255,255,0.03)'/%3E%3Ccircle cx='12' cy='32' r='5' fill='rgba(255,255,255,0.03)'/%3E%3Ccircle cx='28' cy='38' r='5' fill='rgba(255,255,255,0.03)'/%3E%3C/svg%3E") repeat;
+            opacity: 0.5;
+        }
+
+        .hero-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .hero-image {
+            flex: 0 0 auto;
+            max-width: 400px;
+            display: none;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-logo {
+            max-width: 300px;
+            margin-bottom: 2rem;
+            filter: brightness(0) invert(1);
+        }
+
+        .hero-headline {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-subheadline {
+            font-size: 1.25rem;
+            opacity: 0.95;
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .hero-benefits {
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-benefits li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        .hero-benefits li::before {
+            content: '✓';
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* Paw Print Decorations */
+        .paw-decoration {
+            position: absolute;
+            opacity: 0.05;
+            font-size: 150px;
+        }
+
+        .paw-1 { top: 10%; right: 5%; transform: rotate(15deg); }
+        .paw-2 { bottom: 15%; right: 15%; transform: rotate(-20deg); }
+
+        /* About Section */
+        #about {
+            background: var(--gray-light);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .about-highlights {
+            background: var(--secondary);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary);
+        }
+
+        .about-highlights h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .about-highlights li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .about-highlights li::before {
+            content: '🐾';
+            font-size: 1.2rem;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        @media (max-width: 600px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .service-card {
+            background: var(--secondary);
+            padding: 32px 24px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid #e5e7eb;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gray-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.75rem;
+            color: var(--primary);
+        }
+
+        .service-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+
+        .service-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* How It Works Section */
+        #process {
+            background: var(--gray-light);
+        }
+
+        .process-steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            counter-reset: step;
+        }
+        
+        .process-step {
+            flex: 0 1 calc(33.333% - 20px);
+            max-width: 280px;
+            text-align: center;
+            position: relative;
+        }
+        
+        @media (max-width: 900px) {
+            .process-step {
+                flex: 0 1 calc(50% - 15px);
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .process-step {
+                flex: 0 1 100%;
+                max-width: 100%;
+            }
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+
+        .process-step h3 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .process-step p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Who It's For Section */
+        .fit-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+
+        .fit-column {
+            background: var(--gray-light);
+            padding: 32px;
+            border-radius: 12px;
+        }
+
+        .fit-column h3 {
+            font-size: 1.25rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .fit-column ul li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 14px;
+            font-size: 1rem;
+        }
+
+        .fit-column ul li::before {
+            content: '✓';
+            color: var(--primary);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        /* Testimonials Section */
+        #testimonials {
+            background: var(--primary);
+            color: var(--secondary);
+        }
+
+        #testimonials .section-title {
+            color: var(--secondary);
+        }
+
+        #testimonials .section-subtitle {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 3rem;
+        }
+
+        .testimonial-card {
+            background: rgba(255,255,255,0.1);
+            padding: 28px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 20px;
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .testimonial-title {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        .testimonials-note {
+            text-align: center;
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        /* FAQ Section */
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--secondary);
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 20px 24px;
+            background: none;
+            border: none;
+            text-align: left;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--primary);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .faq-question:hover {
+            background: var(--gray-light);
+        }
+
+        .faq-question:focus {
+            outline: 2px solid var(--accent);
+            outline-offset: -2px;
+        }
+
+        .faq-icon {
+            font-size: 1.5rem;
+            transition: var(--transition);
+            font-weight: 300;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-answer-content {
+            padding: 0 24px 20px;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+        }
+
+        /* Contact Section */
+        #contact {
+            background: var(--gray-light);
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            text-align: center;
+        }
+
+        .contact-phone {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .contact-phone:hover {
+            color: var(--primary-light);
+        }
+
+        .contact-info p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .contact-form {
+            background: var(--secondary);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--primary);
+        }
+
+        .form-group label .required {
+            color: #dc2626;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 58, 92, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 16px;
+            font-size: 1.1rem;
+        }
+
+        .form-success {
+            background: #059669;
+            color: white;
+            padding: 16px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .form-success.show {
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-dark);
+            color: var(--secondary);
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        footer p {
+            margin-bottom: 8px;
+            opacity: 0.9;
+        }
+
+        footer a {
+            color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        footer a:hover {
+            opacity: 0.8;
+        }
+
+        .footer-phone {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        /* Mobile Navigation */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            nav {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--secondary);
+                box-shadow: var(--shadow);
+                padding: 20px;
+                display: none;
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            nav a {
+                display: block;
+                padding: 12px 0;
+                border-bottom: 1px solid #e5e7eb;
+            }
+
+            nav a::after {
+                display: none;
+            }
+
+            .hero-headline {
+                font-size: 2rem;
+            }
+
+            .hero-subheadline {
+                font-size: 1.1rem;
+            }
+
+            .hero-logo {
+                max-width: 220px;
+            }
+
+            .hero-ctas {
+                flex-direction: column;
+            }
+
+            .hero-ctas .btn {
+                width: 100%;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            .section-title {
+                font-size: 1.75rem;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .logo-text {
+                display: block;
+            }
+
+            .about-content {
+                grid-template-columns: 2fr 1fr;
+            }
+
+            .fit-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .contact-wrapper {
+                grid-template-columns: 1fr 2fr;
+                align-items: start;
+            }
+
+            .contact-info {
+                text-align: left;
+                position: sticky;
+                top: 100px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .hero-headline {
+                font-size: 3rem;
+            }
+
+            .hero-image {
+                display: block;
+            }
+
+            .paw-decoration {
+                display: block;
+            }
+        }
+
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <a href="#home" class="logo">
+                <img src="bob-logo.png" alt="Bob The Dog Trainer Logo">
+            </a>
+            <button class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav id="main-nav" role="navigation" aria-label="Main navigation">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#process">Process</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="home">
+            <div class="container">
+                <div class="hero-wrapper">
+                    <div class="hero-content">
+                        <img src="bob-logo.png" alt="Bob The Dog Trainer" class="hero-logo">
+                        <h1 class="hero-headline">Real Results. Real Quick.</h1>
+                        <p class="hero-subheadline">Private, practical dog training in your home and out in the real world – from a serious dog whisperer with 35+ years of experience.</p>
+                        <ul class="hero-benefits">
+                            <li>In-home lessons tailored to you and your dog</li>
+                            <li>On-leash &amp; off-leash training</li>
+                            <li>Real-world trips to stores, parks, and busy streets</li>
+                            <li>Practical, no-nonsense approach</li>
+                        </ul>
+                        <div class="hero-ctas">
+                            <a href="tel:12032195120" class="btn btn-white">Call Bob Now</a>
+                            <a href="#contact" class="btn btn-secondary" style="border-color: white; color: white;">Request a Lesson</a>
+                        </div>
+                    </div>
+                    <div class="hero-image">
+                        <img src="hero-image.png" alt="Bob training a dog outdoors">
+                    </div>
+                </div>
+            </div>
+            <div class="paw-decoration paw-1" aria-hidden="true">🐾</div>
+            <div class="paw-decoration paw-2" aria-hidden="true">🐾</div>
+        </section>
+
+        <section id="about">
+            <div class="container">
+                <h2 class="section-title">Meet Bob, The Dog Trainer</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p>For over 35 years, Bob has built his dog training business the old-fashioned way – one happy client at a time. Word travels fast when you get real results. Pretty much every client he's ever had has come through referrals, from families in Trumbull to CEOs in Fairfield County who trust him with their dogs.</p>
+                        <p>Bob describes himself as a "serious dog whisperer," and anyone who's worked with him understands why. He keeps things simple, practical, and focused on real results. Whether he's teaching basic manners in your living room or working on off-leash control at the dog park, Bob builds a genuine relationship with every dog and owner he trains.</p>
+                        <p>He's confident, personable, and genuinely loves what he does. Training happens lesson by lesson, customized to your dog's needs and your goals. There's no fluff – just practical skills that work in the real world.</p>
+                    </div>
+                    <div class="about-highlights">
+                        <h3>Why Choose Bob?</h3>
+                        <ul>
+                            <li>35+ years training dogs</li>
+                            <li>Business has been built entirely on referrals</li>
+                            <li>In-home and real-world lessons</li>
+                            <li>Simple, practical training – lesson by lesson</li>
+                            <li>Trusted by CEOs and families alike</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services">
+            <div class="container">
+                <h2 class="section-title">What Bob Offers</h2>
+                <p class="section-subtitle">Every dog is different, and every training program is customized to fit your needs. Here's how Bob can help you and your dog.</p>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fa-solid fa-house"></i></div>
+                        <h3>In-Home Dog Training</h3>
+                        <p>The first 1–3 lessons happen right in your home, focusing on basics, manners, and building clear communication between you and your dog.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fa-solid fa-dog"></i></div>
+                        <h3>On-Leash Training</h3>
+                        <p>Learn how to walk nicely together, master the heel command, and develop solid leash manners – whether you're in the neighborhood, at a store, or on a busy street.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fa-solid fa-person-running"></i></div>
+                        <h3>Off-Leash Training</h3>
+                        <p>Build reliable recall and control even with distractions around. Off-leash training happens where it's safe and appropriate for your dog's level.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                        <h3>Real-World Outings</h3>
+                        <p>Training trips to places like Home Depot, the dog park, Main St. in Westport, or even taking the train – so your dog behaves no matter where life takes you.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="process">
+            <div class="container">
+                <h2 class="section-title">How Lessons Work</h2>
+                <p class="section-subtitle">Bob's approach is simple and practical. Here's what to expect when you start working together.</p>
+                <div class="process-steps">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <h3>Phone Call &amp; Goals</h3>
+                        <p>A quick call to discuss your dog, your challenges, and what you want to achieve.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <h3>First Lesson at Home</h3>
+                        <p>Bob comes to you. The first lesson focuses on understanding your dog and laying the foundation.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <h3>Follow-Up Lessons</h3>
+                        <p>Anywhere from 1–7 total lessons, depending on your dog and your goals. Everything is customized.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <h3>Real-World Training</h3>
+                        <p>Take your training out into the world – stores, parks, busy streets, wherever you need your dog to behave.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">5</div>
+                        <h3>Ongoing Support</h3>
+                        <p>Bob is here to help even after lessons end. He's invested in your long-term success.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="fit">
+            <div class="container">
+                <h2 class="section-title">Is Bob The Right Trainer For You?</h2>
+                <p class="section-subtitle">Bob works with all kinds of people and dogs. Here's who typically benefits the most.</p>
+                <div class="fit-grid">
+                    <div class="fit-column">
+                        <h3><i class="fa-solid fa-user"></i> Ideal Clients</h3>
+                        <ul>
+                            <li>Busy professionals who need efficient, practical training</li>
+                            <li>Families looking for a well-behaved family dog</li>
+                            <li>People who want a dog that behaves everywhere – not just at home</li>
+                            <li>First-time dog owners who need guidance</li>
+                            <li>Anyone who values a personal, relationship-based approach</li>
+                        </ul>
+                    </div>
+                    <div class="fit-column">
+                        <h3><i class="fa-solid fa-dog"></i> Issues Bob Can Help With</h3>
+                        <ul>
+                            <li>Pulling on the leash during walks</li>
+                            <li>Jumping on guests or family members</li>
+                            <li>Not listening outside or with distractions</li>
+                            <li>Anxiety in public places or around other dogs</li>
+                            <li>Basic obedience and manners</li>
+                            <li>Building reliable recall (coming when called)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials">
+            <div class="container">
+                <h2 class="section-title">What Clients Say</h2>
+                <p class="section-subtitle">Bob's clients come from all walks of life. Here's what they have to say.</p>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <p>"Bob transformed our golden retriever in just a few sessions. He's practical, no-nonsense, and genuinely knows dogs. Worth every penny."</p>
+                        <div class="testimonial-author">Michael R.</div>
+                        <div class="testimonial-title">CEO, Stamford</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p>"We'd tried two other trainers before finding Bob. Within three lessons, our dog was walking calmly on leash and coming when called. He's the real deal."</p>
+                        <div class="testimonial-author">Sarah T.</div>
+                        <div class="testimonial-title">Attorney, Westport</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p>"Bob is patient, confident, and really takes the time to build a relationship with your dog. I recommend him to everyone I know."</p>
+                        <div class="testimonial-author">Jennifer M.</div>
+                        <div class="testimonial-title">Family of 4, Trumbull</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p>"The real-world training was exactly what we needed. Bob took us to busy areas and helped our anxious pup gain confidence. Incredible results."</p>
+                        <div class="testimonial-author">David &amp; Lisa K.</div>
+                        <div class="testimonial-title">Fairfield</div>
+                    </div>
+                </div>
+                <p class="testimonials-note">Bob has built his business almost entirely on referrals for over 30 years.</p>
+            </div>
+        </section>
+
+        <section id="faq">
+            <div class="container">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            Where do you train dogs?
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                Training starts in your home for the first 1–3 lessons. After that, Bob takes training into the real world – places like Home Depot, the dog park, Main St. in Westport, or anywhere you want your dog to behave well.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            How many lessons will I need?
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                Every dog is different. Most clients need anywhere from 1–3 to 7 lessons total. Bob works with you lesson by lesson and customizes the program based on your dog's progress and your goals.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            Do you work with puppies or adult dogs?
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                Bob works with dogs of all ages – from puppies learning the basics to adult dogs who need to unlearn bad habits. His practical approach works for any stage of a dog's life.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            Do you offer off-leash training?
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                Yes! Bob offers both on-leash and off-leash training. Off-leash work focuses on reliable recall and control, and is done in appropriate, safe environments based on your dog's level of training.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            What areas do you serve?
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                Bob is based in Trumbull, CT and serves all of Fairfield County, including Westport, Stamford, Fairfield, Norwalk, Greenwich, and surrounding towns.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" aria-expanded="false">
+                            What makes your training different?
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-content">
+                                Bob's approach is simple, practical, and relationship-focused. With 35+ years of experience and a business built entirely on referrals, he focuses on real results in real-world situations – not just tricks in a classroom. He works one-on-one with you and your dog, customizing everything to your specific needs.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="container">
+                <h2 class="section-title">Book Your First Lesson</h2>
+                <div class="contact-wrapper">
+                    <div class="contact-info">
+                        <a href="tel:12032195120" class="contact-phone">
+                            📞 (203) 219-5120
+                        </a>
+                        <p>Give Bob a call or fill out the form and he'll get back to you soon.</p>
+                    </div>
+                    <form class="contact-form" id="contact-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Your Name <span class="required">*</span></label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number <span class="required">*</span></label>
+                                <input type="tel" id="phone" name="phone" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email (optional)</label>
+                                <input type="email" id="email" name="email">
+                            </div>
+                            <div class="form-group">
+                                <label for="town">Town/City (optional)</label>
+                                <input type="text" id="town" name="town">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="dog">Dog's Name &amp; Age (optional)</label>
+                            <input type="text" id="dog" name="dog" placeholder="e.g., Max, 2 years old">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">What do you want help with?</label>
+                            <textarea id="message" name="message" placeholder="Tell Bob a little about your dog and what you're looking for..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary form-submit">Request a Call From Bob</button>
+                        <div class="form-success" id="form-success">
+                            Thanks! Bob will reach out soon.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p class="footer-phone"><a href="tel:12032195120">(203) 219-5120</a></p>
+            <p>Trumbull, CT – Serving Fairfield County</p>
+            <p>&copy; <span id="current-year"></span> Bob The Dog Trainer. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set current year
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // Mobile navigation toggle
+            const hamburger = document.querySelector('.hamburger');
+            const nav = document.querySelector('#main-nav');
+            
+            hamburger.addEventListener('click', function() {
+                const isOpen = nav.classList.toggle('active');
+                hamburger.setAttribute('aria-expanded', isOpen);
+            });
+
+            // Close mobile nav when clicking a link
+            nav.querySelectorAll('a').forEach(function(link) {
+                link.addEventListener('click', function() {
+                    nav.classList.remove('active');
+                    hamburger.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            // Close mobile nav when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!nav.contains(e.target) && !hamburger.contains(e.target)) {
+                    nav.classList.remove('active');
+                    hamburger.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            // FAQ accordion
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqItems.forEach(function(item) {
+                const question = item.querySelector('.faq-question');
+                
+                question.addEventListener('click', function() {
+                    const isOpen = item.classList.contains('active');
+                    
+                    // Close all other FAQ items
+                    faqItems.forEach(function(otherItem) {
+                        otherItem.classList.remove('active');
+                        otherItem.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+                    });
+                    
+                    // Toggle current item
+                    if (!isOpen) {
+                        item.classList.add('active');
+                        question.setAttribute('aria-expanded', 'true');
+                    }
+                });
+            });
+
+            // Contact form handling
+            const contactForm = document.getElementById('contact-form');
+            const formSuccess = document.getElementById('form-success');
+            
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Basic validation
+                const name = document.getElementById('name').value.trim();
+                const phone = document.getElementById('phone').value.trim();
+                
+                if (!name || !phone) {
+                    alert('Please fill in your name and phone number.');
+                    return;
+                }
+                
+                // Show success message
+                formSuccess.classList.add('show');
+                
+                // Reset form
+                contactForm.reset();
+                
+                // Hide success message after 5 seconds
+                setTimeout(function() {
+                    formSuccess.classList.remove('show');
+                }, 5000);
+                
+                // Scroll to success message
+                formSuccess.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            });
+
+            // Smooth scroll for anchor links (fallback for older browsers)
+            document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+                anchor.addEventListener('click', function(e) {
+                    const targetId = this.getAttribute('href');
+                    const target = document.querySelector(targetId);
+                    
+                    if (target) {
+                        e.preventDefault();
+                        const headerHeight = document.querySelector('header').offsetHeight;
+                        const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+                        
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
